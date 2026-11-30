@@ -18,5 +18,3 @@ screenshots/
 .env
 .env.local
 uploads/
-data/batches.csv
-data/complaints.csv
