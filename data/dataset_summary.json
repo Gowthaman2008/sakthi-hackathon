@@ -1,0 +1,22 @@
+{
+  "synthetic": true,
+  "seed": 36,
+  "dispatch_years": "2007\u20132025 inclusive (19 years)",
+  "follow_up_cutoff": "2026-01-30",
+  "batches": 9500,
+  "complaints": 1877,
+  "negative_batches": 7623,
+  "positive_batches": 1877,
+  "categories": [
+    "Quality deviation",
+    "Physical defect",
+    "Packaging",
+    "Contamination / foreign matter",
+    "Infestation",
+    "Sensory characteristics",
+    "Weight / quantity",
+    "Process defect",
+    "Customer-specific concern"
+  ],
+  "warning": "Simulated correlations and fictional identifiers only; no company data or real process limits."
+}

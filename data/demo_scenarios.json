@@ -1,0 +1,31 @@
+{
+  "data_origin": "SYNTHETIC",
+  "baseline": {
+    "product_id": "P04",
+    "customer_id": "C003",
+    "line_id": "L03",
+    "supplier_id": "S02",
+    "shift": "C",
+    "units_dispatched": 1200,
+    "temp_deviation_z": 0.2,
+    "moisture_deviation_z": 0.2,
+    "weight_deviation_pct": 0.4,
+    "seal_defect_pct": 0.3,
+    "storage_days": 4,
+    "test_result": "PASS"
+  },
+  "elevated_risk": {
+    "product_id": "P04",
+    "customer_id": "C003",
+    "line_id": "L03",
+    "supplier_id": "S02",
+    "shift": "C",
+    "units_dispatched": 1200,
+    "temp_deviation_z": 2.2,
+    "moisture_deviation_z": 1.9,
+    "weight_deviation_pct": 2.6,
+    "seal_defect_pct": 3.8,
+    "storage_days": 18,
+    "test_result": "REVIEW"
+  }
+}
