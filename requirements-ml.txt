@@ -1,5 +1,0 @@
-# Versions used for reference training; Python 3.11+ compatible environment required.
-scikit-learn==1.8.0
-pandas==2.2.3
-numpy==2.3.5
-joblib==1.5.3
