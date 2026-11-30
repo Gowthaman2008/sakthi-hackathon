@@ -4,9 +4,7 @@
     "api": {
       "root": ".",
       "framework": "fastapi",
-      "entrypoint": "api/index.py",
-      "maxDuration": 30,
-      "includeFiles": "{backend/**,models/**,data/*.json}"
+      "entrypoint": "api/index.py"
     },
     "frontend": {
       "root": "frontend",
