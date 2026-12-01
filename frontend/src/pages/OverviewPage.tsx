@@ -74,8 +74,8 @@ export function OverviewPage() {
       <div className="p-6 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm space-y-2">
         <div className="font-bold">No Workspaces Found in Database</div>
         <p className="text-xs">
-          The database is connected but empty. Run <code>scripts/seed_db.py</code> against your configured{' '}
-          <code>DATABASE_URL</code> to seed the synthetic ABT-CPD dataset and active ML model.
+          The database is connected but empty. Run the <code>Seed Neon PostgreSQL Database</code> GitHub Actions
+          workflow or <code>scripts/seed_db.py</code> to initialize the synthetic dataset and active ML model.
         </p>
       </div>
     );

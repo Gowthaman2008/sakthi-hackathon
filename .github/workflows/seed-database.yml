@@ -1,0 +1,84 @@
+name: Seed Neon PostgreSQL Database
+
+on:
+  workflow_dispatch:
+
+jobs:
+  seed-database:
+    name: Initialize and Seed Neon PostgreSQL
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Validate DATABASE_URL and test PostgreSQL connectivity
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          python - <<'EOF'
+          import os, sys
+          sys.path.insert(0, "backend")
+          from sqlalchemy import text
+          from app.config import settings
+          from app.db import engine
+
+          raw = os.environ.get("DATABASE_URL", "").strip()
+          if not raw or not (raw.startswith("postgresql://") or raw.startswith("postgres://")):
+              print("ERROR: DATABASE_URL secret is missing or not a PostgreSQL URL.")
+              sys.exit(1)
+
+          if settings.effective_database_url.startswith("sqlite"):
+              print("ERROR: Accidental SQLite fallback detected. Aborting.")
+              sys.exit(1)
+
+          with engine.connect() as conn:
+              conn.execute(text("SELECT 1"))
+          print("PostgreSQL connectivity verified successfully.")
+          EOF
+
+      - name: Run idempotent database seed script
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: python scripts/seed_db.py
+
+      - name: Verify seeded record counts and active ML model
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          python - <<'EOF'
+          import sys
+          sys.path.insert(0, "backend")
+          from sqlalchemy import func, select
+          from app.db import SessionLocal
+          from app.models import Batch, Complaint, ModelRun, Workspace
+
+          with SessionLocal() as db:
+              ws_count = db.scalar(select(func.count(Workspace.id)))
+              syn_ws = db.scalar(select(Workspace).where(Workspace.data_origin == "SYNTHETIC"))
+              batch_count = db.scalar(select(func.count(Batch.id)).where(Batch.workspace_id == syn_ws.id))
+              comp_count = db.scalar(select(func.count(Complaint.id)).where(Complaint.workspace_id == syn_ws.id))
+              active_models = db.scalar(
+                  select(func.count(ModelRun.id)).where(
+                      ModelRun.workspace_id == syn_ws.id, ModelRun.status == "active"
+                  )
+              )
+
+          print(f"Workspaces: {ws_count}, Batches: {batch_count}, Complaints: {comp_count}, Active Models: {active_models}")
+          assert ws_count >= 2, f"Expected >= 2 workspaces, got {ws_count}"
+          assert batch_count == 9500, f"Expected 9500 batches, got {batch_count}"
+          assert comp_count == 1877, f"Expected 1877 complaints, got {comp_count}"
+          assert active_models >= 1, f"Expected >= 1 active model, got {active_models}"
+          print("Neon PostgreSQL verification PASSED.")
+          EOF
