@@ -37,7 +37,17 @@
   - Frontend uses same-origin `/api/...` relative URLs (`frontend/src/lib/api.ts`) with Vite `/api` proxy for local dev.
   - Lazy cross-platform `.joblib` model loading (`_MODEL_CACHE`, `_TEXT_CLF_CACHE`) and `NullPool` PostgreSQL pooling configured for serverless execution.
   - Idempotent `scripts/seed_db.py` and `scripts/migrate_sqlite_to_postgres.py` created.
-  - Note: Cloud deployment to Vercel + Neon is ready to run via GitHub import per `DEPLOYMENT_GUIDE.md` (Vercel CLI is not installed locally, so live cloud deployment was not executed from this machine).
+  - Note: Cloud deployment to Vercel + Neon is active at `https://sakthi-hackathon.vercel.app` (`9,500` batches, `1,877` complaints, active `logistic_regression` model).
+  - Live production API verification (`https://sakthi-hackathon.vercel.app`):
+    - `POST /api/predictions` (baseline): `0.036891` (`above_threshold: false`)
+    - `POST /api/predictions` (elevated): `0.96959` (`above_threshold: true`, `6` preventive recommendations)
+    - `POST /api/classify` ("Seal integrity issue reported on delivery."): `Packaging` (`confidence: 0.9865`)
+    - `GET /api/reports/export?workspace_id=1&format=csv`: `1,879` CSV lines
+    - `GET /api/analytics/trends?workspace_id=1`: `229` monthly series points (`2007-01` – `2026-01`)
+  - Final audit fixes applied:
+    - Added [frontend/vercel.json](file:///d:/Hackathon/frontend/vercel.json) SPA rewrite so direct navigation/refresh on `/complaints`, `/root-cause`, `/predictor`, `/alerts`, `/actions`, `/import`, `/model-lab`, and `/reports` routes to `/index.html` instead of `404 NOT_FOUND`.
+    - Added explicit `trendsQuery.isPending` and `trendsQuery.isError` states in [OverviewPage.tsx](file:///d:/Hackathon/frontend/src/pages/OverviewPage.tsx) so loading/error states never flash `"No trend data for selected filters."`.
+    - Added dynamic `environment` (`cloud` vs `local`) to `/api/dashboard` and [Layout.tsx](file:///d:/Hackathon/frontend/src/components/Layout.tsx) to display **Cloud Demo Mode** on Vercel and **Local Demo Mode** locally.
 
 ---
 

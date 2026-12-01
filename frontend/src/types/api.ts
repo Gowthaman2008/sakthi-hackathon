@@ -31,6 +31,7 @@ export interface DashboardResponse {
   workspace_id: number;
   workspace_name: string;
   data_origin: 'SYNTHETIC' | 'REAL';
+  environment?: 'cloud' | 'local';
   model_version: string;
   kpis: DashboardKPIs;
   heatmap: HeatmapCell[];

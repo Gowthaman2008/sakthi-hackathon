@@ -205,8 +205,10 @@ export function Layout() {
           </nav>
 
           <div className="mt-6 p-3 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-600 space-y-1">
-            <div className="font-semibold text-slate-800">Local Demo Mode</div>
-            <p>Single-user QA prototype. No external LLM or cloud telemetry. All predictions require QA review.</p>
+            <div className="font-semibold text-slate-800">
+              {dashMeta?.environment === 'cloud' ? 'Cloud Demo Mode' : 'Local Demo Mode'}
+            </div>
+            <p>Single-user QA prototype. No external LLM telemetry. All predictions require QA review.</p>
           </div>
         </aside>
 

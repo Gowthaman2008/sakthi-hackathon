@@ -206,7 +206,13 @@ export function OverviewPage() {
               </p>
             </div>
           </div>
-          {trends.length === 0 ? (
+          {trendsQuery.isPending ? (
+            <div className="h-64 flex items-center justify-center text-xs text-slate-400">Loading trend data...</div>
+          ) : trendsQuery.isError ? (
+            <div className="h-64 flex items-center justify-center text-xs text-rose-600">
+              Failed to load trends: {(trendsQuery.error as Error).message}
+            </div>
+          ) : trends.length === 0 ? (
             <div className="h-64 flex items-center justify-center text-xs text-slate-400">No trend data for selected filters.</div>
           ) : (
             <div className="h-64">

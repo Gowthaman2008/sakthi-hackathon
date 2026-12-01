@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from ..config import settings
 from ..db import get_db
 from ..models import ModelRun, Workspace
 from ..services.analytics_service import get_dashboard_summary
@@ -34,6 +35,7 @@ def dashboard(
         "workspace_id": ws.id,
         "workspace_name": ws.name,
         "data_origin": ws.data_origin,
+        "environment": "cloud" if settings.is_vercel else "local",
         "model_version": f"run-{active_model.id} ({active_model.algorithm})" if active_model else "none",
         **summary,
     }
